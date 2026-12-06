@@ -1,0 +1,110 @@
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Palet: kertas dingin + tinta navy + satu aksen stabilo kuning */
+:root {
+  --bg: #e9edf2;
+  --surface: #fbfcfd;
+  --sunk: #f0f3f7;
+  --ink: #101c2b;
+  --muted: #526278;
+  --line: #cdd5df;
+  --mark: #ffd84a;
+  --mark-ink: #101c2b;
+  --danger: #b3261e;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0c1420;
+  --surface: #121e2e;
+  --sunk: #0e1826;
+  --ink: #e9eff6;
+  --muted: #9aa9bd;
+  --line: #24354a;
+  --mark: #f5cf3a;
+  --mark-ink: #101c2b;
+  --danger: #ff9188;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-mark: var(--mark);
+  --color-mark-ink: var(--mark-ink);
+  --color-danger: var(--danger);
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Tailwind v4 mereset cursor tombol; kembalikan */
+  button, [role='button'], summary, select, input[type='checkbox'], input[type='radio'], label[for] { cursor: pointer; }
+  button:disabled, [aria-disabled='true'] { cursor: not-allowed; opacity: 0.5; }
+
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  ::selection { background: var(--mark); color: var(--mark-ink); }
+}
+
+/* Motif: sapuan stabilo */
+.hl-under {
+  background-image: linear-gradient(100deg, transparent 0, var(--mark) 2%, var(--mark) 97%, transparent 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 0.36em;
+  background-position: 0 90%;
+  padding: 0 0.1em;
+  margin: 0 -0.1em;
+}
+.hl-solid { background: var(--mark); color: var(--mark-ink); }
+mark { background: var(--mark); color: var(--mark-ink); border-radius: 3px; padding: 0 1px; }
+
+.safe-top { padding-top: env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+/* animasi hanya sebagai respons aksi (panel dibuka) */
+@keyframes slide-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pop-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.panel-in { animation: slide-in 160ms ease-out; }
+.pop-in { animation: pop-in 140ms ease-out; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.8s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+.md h1, .md h2, .md h3 { font-family: var(--font-display); font-weight: 650; line-height: 1.25; margin: 1.1em 0 0.4em; }
+.md h1 { font-size: 1.4rem; } .md h2 { font-size: 1.2rem; } .md h3 { font-size: 1.05rem; }
+.md p { margin: 0.5em 0; }
+.md ul, .md ol { margin: 0.5em 0; padding-left: 1.3em; }
+.md ul { list-style: disc; } .md ol { list-style: decimal; }
+.md li { margin: 0.15em 0; }
+.md a { text-decoration: underline; text-underline-offset: 2px; word-break: break-word; }
+.md code { background: var(--sunk); border: 1px solid var(--line); border-radius: 4px; padding: 0 0.3em; font-size: 0.9em; }
+.md pre { background: var(--sunk); border: 1px solid var(--line); border-radius: 8px; padding: 0.7em 0.9em; overflow-x: auto; margin: 0.6em 0; }
+.md pre code { border: 0; padding: 0; background: none; }
+.md blockquote { border-left: 3px solid var(--mark); margin: 0.6em 0; padding: 0.1em 0 0.1em 0.9em; color: var(--muted); }
+.md .check { list-style: none; margin-left: -1.3em; display: flex; gap: 0.5em; align-items: flex-start; }
+
+/* saat menyeret kartu */
+.is-dragging, .is-dragging * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+.is-dragging { overscroll-behavior: contain; }
